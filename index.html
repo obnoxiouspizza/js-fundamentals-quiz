@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JavaScript Fundamentals Quiz</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>JavaScript Fundamentals Quiz</h1>
+      <p class="muted">Test your JS knowledge. One question at a time.</p>
+    </header>
+
+    <!-- Quiz screen -->
+    <section id="quiz" aria-live="polite">
+      <div class="statusbar">
+        <div id="progress" class="progress">
+          <div id="progressFill" class="progress__fill"></div>
+        </div>
+        <div class="statusbar__right">
+          <span id="questionCounter" class="counter">Q 1/10</span>
+          <span id="scoreBadge" class="badge">Score: 0</span>
+          <span id="timer" class="badge badge--ghost hidden">15s</span>
+        </div>
+      </div>
+
+      <article class="card" role="group" aria-labelledby="questionText">
+        <h2 id="questionText" class="question"></h2>
+
+        <ul id="options" class="options" role="listbox" aria-label="Answer options">
+        </ul>
+
+        <p id="explanation" class="explanation hidden" aria-live="polite"></p>
+
+        <div class="actions">
+          <button id="nextBtn" class="btn btn--primary" disabled>Next ▶</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results" class="hidden" aria-live="polite">
+      <article class="card results">
+        <h2>Results</h2>
+        <p id="finalScore" class="final-score"></p>
+        <p id="finalMessage" class="muted"></p>
+
+        <div class="results__stats">
+          <div><span class="badge">Correct</span> <strong id="statCorrect">0</strong></div>
+          <div><span class="badge">Wrong</span> <strong id="statWrong">0</strong></div>
+          <div class="hidden" id="bestBox"><span class="badge">Best</span> <strong id="bestScore">0</strong></div>
+        </div>
+
+        <div class="actions">
+          <button id="restartBtn" class="btn">⟲ Restart</button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="app__footer muted">
+      <small>Built with vanilla JS & DOM APIs.</small>
+    </footer>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
+
